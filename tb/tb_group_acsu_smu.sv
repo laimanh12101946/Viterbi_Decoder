@@ -1,19 +1,5 @@
 `timescale 1ns/1ps
-// Testbench nhom chuc nang: add_compare_select_unit + survivor_memory_unit.
-// Test truc tiep, kiem tra tu dong, khong dung SVA.
-// Chi dung tin hieu co trong spec va RTL:
-//   ACSU: clk, i_valid, i_sof, i_bm00, i_bm01, i_bm10, i_bm11,
-//         o_dec_00, o_dec_01, o_dec_10, o_dec_11, o_valid, o_sof, o_slt_node
-//   SMU: clk, rstn, i_valid, i_sof, i_dec_00, i_dec_01, i_dec_10, i_dec_11,
-//        o_bck_dec_00, o_bck_dec_01, o_bck_dec_10, o_bck_dec_11, o_memory_done
-// Noi: o_dec* cua ACSU -> i_dec* cua SMU;
-//      o_valid/o_sof cua ACSU -> i_valid/i_sof cua SMU.
-// Chuoi Branch Metric la cua khung F3E2 (cap 11, 11, 00, 11, 11, 10, 00, 10).
-// Quyet dinh dung, tinh tu cong thuc CSA (chuong 4) va khop voi mo hinh
-// ref_decode cua testbench top, cho buoc 3-8:
-//   mem[0..5] = 1111, 1000, 1101, 0001, 0010, 0000.
-// Chu ky: 10 ns. Branch Metric doi o canh xuong; o_dec kiem tra truoc
-// canh len (logic to hop), o_slt_node va dau ra SMU kiem tra sau canh len.
+
 module tb_group_acsu_smu;
 
   reg clk = 1'b0;
