@@ -45,18 +45,7 @@ module extractor_unit (
     reg [1:0] pair_sel;
 
     always @(count or frame) begin
-        pair_sel = 2'b00;
-
-        case (count[2:0])
-            3'd0: pair_sel = frame[15:14];
-            3'd1: pair_sel = frame[13:12];
-            3'd2: pair_sel = frame[11:10];
-            3'd3: pair_sel = frame[9:8];
-            3'd4: pair_sel = frame[7:6];
-            3'd5: pair_sel = frame[5:4];
-            3'd6: pair_sel = frame[3:2];
-            3'd7: pair_sel = frame[1:0];
-        endcase
+        pair_sel = frame[(15 - (count[2:0] * 2)) -: 2];
     end
 
     assign o_valid = busy && (count < 4'd8);
