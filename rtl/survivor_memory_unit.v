@@ -82,7 +82,7 @@ module survivor_memory_unit (
 
     // rd_mux: Đọc dữ liệu từ bộ nhớ
     reg [3:0] rd_data;
-    wire rd_en = read_mode && (k <= 3'd5);
+    wire rd_en = read_mode;
 
     always @(*) begin
         rd_data = 4'b0;
