@@ -1,29 +1,5 @@
 `timescale 1ns/1ps
-// Testbench top: 3 khung lien tiep, khung moi duoc chap nhan o T14 trong
-// khi TBU van dang truy vet khung truoc (back-to-back).
-// Test truc tiep, kiem tra tu dong, khong dung SVA.
-// Chi dung tin hieu co trong spec va RTL:
-//   viterbi_top: clk, rstn, viterbi_enable, input_data, output_data,
-//   output_done.
-// Dinh thoi 1 khung (T0-T17 theo spec): T0 chap nhan, T1-T8 cap vao,
-// T9-T16 truy vet, output_done = 1 trong chu ky T17.
-// Latency do duoc tu canh len chap nhan den canh len bat output_done
-// la 16 chu ky: canh len chap nhan ket thuc chu ky T0, canh len bat
-// output_done ket thuc chu ky T16 va mo chu ky T17.
-// Khung 1: input_data = 16'hF3E2, chap nhan o canh len so 1 (sau khi
-//   thoat reset), done bat o canh len so 17, output_data = 8'hCA.
-// Khung 2: input_data = 16'h0000, chap nhan o canh len so 15, tuc la
-//   chu ky T14 cua khung 1 (luc nay TBU cua khung 1 van dang truy vet,
-//   SMU vua het pha Doc), done bat o canh len so 31, output_data = 8'h00.
-// Khung 3: input_data = 16'hFFFF, chap nhan o canh len so 29, done bat
-//   o canh len so 45, output_data = 8'hC9.
-// Gia tri mong doi tinh tu mo hinh ref_decode doc lap cua testbench
-// vet can (thu at toan Viterbi K=3, R=1/2, da thuc x^2+x+1 va x^2+1).
-// Kiem tra: output_data dung, output_done bat dung 16 chu ky sau khi
-// chap nhan, xung output_done chi dai 1 chu ky, khong co xung
-// output_done ngoai du kien giua cac khung.
-// Chu ky: 10 ns. Bo dem chu ky dung gan khong dong bo (nonblocking) va
-// chi doc o canh xuong de tranh race. Dau vao doi o canh xuong.
+
 module tb_viterbi_top_back2back;
 
   localparam integer MAX_WAIT_CYCLES = 40;
