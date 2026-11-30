@@ -1,10 +1,5 @@
 `timescale 1ns/1ps
-// Testbench rieng cho extractor_unit.
-// Test truc tiep, kiem tra tu dong, khong dung SVA.
-// Chi dung tin hieu co trong spec va RTL:
-// clk, rstn, viterbi_enable, input_data, o_pair, o_valid, o_sof
-// (noi bo: frame, count, busy, accept, pair_sel).
-// Chu ky: 10 ns. Dau vao doi o canh xuong, kiem tra sau canh len 1 ns.
+
 module tb_extractor_unit;
 
   reg clk = 1'b0;
