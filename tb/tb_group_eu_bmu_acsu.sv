@@ -1,32 +1,5 @@
 `timescale 1ns/1ps
-// Testbench nhom chuc nang: extractor_unit + branch_metric_unit
-//   + add_compare_select_unit.
-// Test truc tiep, kiem tra tu dong, khong dung SVA.
-// Chi dung tin hieu co trong spec va RTL:
-//   EU: clk, rstn, viterbi_enable, input_data, o_pair, o_valid, o_sof
-//   BMU: i_pair, o_bm00, o_bm01, o_bm10, o_bm11
-//   ACSU: clk, i_valid, i_sof, i_bm00, i_bm01, i_bm10, i_bm11,
-//         o_dec_00, o_dec_01, o_dec_10, o_dec_11, o_valid, o_sof, o_slt_node
-// Noi: o_pair cua EU -> i_pair cua BMU; o_bm* cua BMU -> i_bm* cua ACSU;
-//      o_valid/o_sof cua EU -> i_valid/i_sof cua ACSU.
-// Chu ky: 10 ns. Dau vao doi o canh xuong.
-// LUU Y ve dinh thoi: o_dec cua buoc s duoc kiem tra sau canh len bat dau
-// buoc s (o_pair, Branch Metric cua buoc s vua xuat hien); o_slt_node cua
-// buoc s duoc kiem tra sau canh len ket thuc buoc s, cung la canh len bat
-// dau buoc s+1, vi o_slt_node phan anh Path Metric sau khi cap nhat.
-// Khung 1: input_data = 16'hF3E2, cap 11, 11, 00, 11, 11, 10, 00, 10.
-//   buoc:  dec | o_slt_node sau buoc
-//   1:     0000 | X (khong kiem tra, pm01/pm11 chua xac dinh)
-//   2:     0000 | 01
-//   3:     1111 | 10
-//   4:     1000 | 00
-//   5:     1101 | 00
-//   6:     0001 | 01
-//   7:     0010 | 10
-//   8:     0000 | 01
-// Khung 2: input_data = 16'h0000, cap 00 x 8, Branch Metric = 0, 1, 1, 2.
-//   dec = 0000 o moi buoc, o_slt_node = 00 sau moi buoc (Path Metric
-//   ve [0, 3, 2, 3]); kiem tra khoi tao lai khung bang i_sof.
+
 module tb_group_eu_bmu_acsu;
 
   reg clk = 1'b0;
