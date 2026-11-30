@@ -36,7 +36,7 @@ module extractor_unit (
         else if (busy && (count < 4'd12)) begin
             count <= count + 1'b1;
         end
-        else if (busy && (count == 4'd12)) begin
+        else if (busy) begin
             busy <= 1'b0;
             count <= 4'd12;
         end
