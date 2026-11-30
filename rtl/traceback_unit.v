@@ -24,15 +24,10 @@ module traceback_unit (
 
 
     // Chọn bit quyết định sống sot của trạng thái hiện tại target
-    reg d;
-    always @(*) begin
-        case (target)
-            2'b00: d = i_bck_dec_00;
-            2'b01: d = i_bck_dec_01;
-            2'b10: d = i_bck_dec_10;
-            2'b11: d = i_bck_dec_11;
-        endcase
-    end
+    // (dung chi so thay cho case: target chi co 4 gia tri 00-11 nen case thua
+    //  nhanh All-False khong bao gio xay ra; anh xa giong het case cu)
+    wire [3:0] bck_word = {i_bck_dec_11, i_bck_dec_10, i_bck_dec_01, i_bck_dec_00};
+    wire d = bck_word[target];
 
 
     wire bit_in = target[1]; // bit thông tin khôi phục
