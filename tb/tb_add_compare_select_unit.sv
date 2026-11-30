@@ -1,31 +1,5 @@
 `timescale 1ns/1ps
-// Testbench rieng cho add_compare_select_unit.
-// Test truc tiep, kiem tra tu dong, khong dung SVA.
-// Chi dung tin hieu co trong spec va RTL:
-// clk, i_valid, i_sof, i_bm00, i_bm01, i_bm10, i_bm11,
-// o_dec_00, o_dec_01, o_dec_10, o_dec_11, o_valid, o_sof, o_slt_node
-// (noi bo: pm00, pm01, pm10, pm11, i_sof_d, force_zero, a_eff,
-//  delta1, delta2, t1, t2, cmp_00, cmp_10, cmp_01, cmp_11,
-//  pm00_next, pm10_next, pm01_next, pm11_next,
-//  winner_00_10, winner_01_11, min_pm_00_10, min_pm_01_11).
-// Khoi khong co rstn; khoi tao khung bang force_zero o 2 buoc dau.
-// Chuoi Branch Metric la cua khung F3E2 (cap 11, 11, 00, 11, 11, 10, 00, 10).
-// Gia tri mong doi duoc tinh tu cong thuc CSA trong spec chuong 4 va
-// khop voi mo hinh ref_decode cua testbench top:
-//   buoc:  dec00 dec01 dec10 dec11 | pm00 pm01 pm10 pm11 sau buoc | o_slt_node
-//   1:     0 0 0 0 | 2 X 0 X | X (khong kiem tra, pm01/pm11 chua xac dinh)
-//   2:     0 0 0 0 | 4 1 2 1 | 01
-//   3:     1 1 1 1 | 3 2 1 2 | 10
-//   4:     1 0 0 0 | 2 2 3 2 | 00
-//   5:     1 1 0 1 | 2 3 2 3 | 00
-//   6:     0 0 0 1 | 3 2 3 3 | 01
-//   7:     0 0 1 0 | 3 4 2 4 | 10
-//   8:     0 0 0 0 | 4 2 4 4 | 01
-//   them 2 buoc Branch Metric = 0 de kiem tra uu tien khi bang nhau:
-//   9:     1 0 1 0 | 2 4 2 4 | 00
-//   10:    0 0 0 0 | 2 2 2 2 | 00
-// Dau vao doi o canh xuong; o_dec, o_valid, o_sof kiem tra truoc canh len
-// (logic to hop), o_slt_node kiem tra sau canh len 1 ns (pm moi).
+
 module tb_add_compare_select_unit;
 
   reg clk = 1'b0;
