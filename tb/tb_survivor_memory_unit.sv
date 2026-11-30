@@ -1,12 +1,5 @@
 `timescale 1ns/1ps
-// Testbench rieng cho survivor_memory_unit.
-// Test truc tiep, kiem tra tu dong, khong dung SVA.
-// Chi dung tin hieu co trong spec va RTL:
-// clk, rstn, i_valid, i_sof, i_dec_00, i_dec_01, i_dec_10, i_dec_11,
-// o_bck_dec_00, o_bck_dec_01, o_bck_dec_10, o_bck_dec_11, o_memory_done
-// (noi bo: k, read_mode, mem[0..5], D, wr_enable, rd_en, rd_data).
-// D = {i_dec_00, i_dec_01, i_dec_10, i_dec_11} theo spec muc IV / bang 5-5.
-// Chu ky: 10 ns. Dau vao doi o canh xuong, kiem tra sau canh len 1 ns.
+
 module tb_survivor_memory_unit;
 
   reg clk = 1'b0;
