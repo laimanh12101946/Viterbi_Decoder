@@ -64,8 +64,8 @@ module tb_viterbi_top_files;
   endtask
 
   initial begin
-    input_fd = $fopen("C:/Source_Code/Viterbi_Decoder/tb/input.txt", "r");
-    output_fd = $fopen("C:/Source_Code/Viterbi_Decoder/tb/output.txt", "r");
+    input_fd = $fopen("tb/input.txt", "r");
+    output_fd = $fopen("tb/output.txt", "r");
     if (input_fd == 0 || output_fd == 0) begin
       errors = errors + 1;
       $display("LOI: khong mo duoc ../tb/input.txt hoac ../tb/output.txt (hay chay tu thu muc sim)");
