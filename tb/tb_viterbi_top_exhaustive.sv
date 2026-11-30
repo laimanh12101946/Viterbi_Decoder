@@ -130,6 +130,10 @@ module tb_viterbi_top_exhaustive;
   initial begin
     repeat (3) @(posedge clk);
     @(negedge clk);
+    // Kich enable khi dang reset, de cover accept rstn=0 (extractor_unit)
+    viterbi_enable = 1'b1;
+    @(negedge clk);
+    viterbi_enable = 1'b0;
     rstn = 1'b1;
 
     $display("--- Exhaustive Viterbi test: 0000..FFFF ---");
