@@ -110,6 +110,14 @@ module tb_add_compare_select_unit;
       $display("LOI test 11: i_valid=0 ma o_slt_node doi thanh %b (mong 00)", o_slt_node);
     end
 
+    // Buoc 11: tao trang thai pm01 > pm11 de bao phu 3 cho thieu:
+    // - 2 nhanh false cua winner_01_11 / min_pm_01_11 (can pm01 > pm11).
+    // - ve t2 trong cmp_01 = delta2 > t2 (can cung delta2 = 0 nhung t2 = -2
+    //   cho cmp_01 = 1, doi lap voi cac buoc truoc t2 = 0 cho cmp_01 = 0).
+    // Dung cap 01 (bm = 1, 0, 2, 1) voi i_sof = 1: pm01_next = pm10 + bm10 = 4,
+    // pm11_next = pm10 + bm01 = 2, nen sau canh len pm = (1, 4, 1, 2).
+    run_step(2'd1, 2'd0, 2'd2, 2'd1, 1'b1, 4'b0000, 2'b00, 1'b1, 12);
+
     $display("So test: %0d; So loi: %0d", tests, errors);
     if (errors == 0) $display("KET QUA: PASSED");
     else             $display("KET QUA: FAILED");
