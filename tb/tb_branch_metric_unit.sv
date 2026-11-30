@@ -1,9 +1,5 @@
 `timescale 1ns/1ps
-// Testbench rieng cho branch_metric_unit.
-// Test truc tiep, kiem tra tu dong, khong dung SVA.
-// Chi dung tin hieu co trong spec va RTL:
-// i_pair, o_bm00, o_bm01, o_bm10, o_bm11 (noi bo: r1, r0, x).
-// Khoi khong co clk va khong co rstn: logic to hop.
+
 module tb_branch_metric_unit;
 
   reg [1:0] i_pair = 2'd0;
