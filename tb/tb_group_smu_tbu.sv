@@ -1,26 +1,5 @@
 `timescale 1ns/1ps
-// Testbench nhom chuc nang: survivor_memory_unit + traceback_unit.
-// Test truc tiep, kiem tra tu dong, khong dung SVA.
-// Chi dung tin hieu co trong spec va RTL:
-//   SMU: clk, rstn, i_valid, i_sof, i_dec_00, i_dec_01, i_dec_10, i_dec_11,
-//        o_bck_dec_00, o_bck_dec_01, o_bck_dec_10, o_bck_dec_11, o_memory_done
-//   TBU: clk, rstn, i_memory_done, i_slt_node,
-//        i_bck_dec_00, i_bck_dec_01, i_bck_dec_10, i_bck_dec_11,
-//        output_data, output_done
-// Noi: o_bck_dec* cua SMU -> i_bck_dec* cua TBU;
-//      o_memory_done cua SMU -> i_memory_done cua TBU.
-// Khung 1: quyet dinh cua khung F3E2 (buoc 3-8: D = 1111, 1000, 1101,
-// 0001, 0010, 0000), i_slt_node = 01, output_data = 8'hCA.
-// LUU Y: danh sach mem[0..5] trong spec chuong 6 (1111, 0001, 1101, 1000,
-// 0100, 0000) sai 3 cot; gia tri dung o tren tinh tu cong thuc CSA.
-// Khung 2: quyet dinh = 0000 o moi buoc, i_slt_node = 00,
-// output_data = 8'h00.
-// Dinh thoi: sau canh len ket thuc buoc 8 cua SMU, o_memory_done = 1,
-// o_bck = mem[5]; TBU bat dau o canh len tiep theo (het chu ky R0).
-// output_data sau moi canh len truy vet:
-//   khung 1: 40, A0, 50, A8, 54, 2A, 95, CA (done = 1 o buoc cuoi)
-//   khung 2: 40, 20, 10, 08, 04, 02, 01, 00 (done = 1 o buoc cuoi)
-// Chu ky: 10 ns. Dau vao doi o canh xuong, kiem tra sau canh len 1 ns.
+
 module tb_group_smu_tbu;
 
   reg clk = 1'b0;
