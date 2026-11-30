@@ -118,6 +118,13 @@ module tb_add_compare_select_unit;
     // pm11_next = pm10 + bm01 = 2, nen sau canh len pm = (1, 4, 1, 2).
     run_step(2'd1, 2'd0, 2'd2, 2'd1, 1'b1, 4'b0000, 2'b00, 1'b1, 12);
 
+    // Buoc 12: bao phu nhanh false con lai cua winner_01_11 (dong 77).
+    // Sau buoc 11 pm = (1, 4, 1, 2), i_sof_d = 1. Dung cap 01 (bm = 1, 0, 2, 1)
+    // voi i_sof = 0: dec = 0000 do force_zero = 1, pm sau canh len = (2, 3, 2, 1),
+    // min_pm_00_10 = 2 > min_pm_01_11 = 1 nen o_slt_node chon winner_01_11,
+    // ma pm01 = 3 > pm11 = 1 nen nhanh false (2'b11) duoc chay.
+    run_step(2'd1, 2'd0, 2'd2, 2'd1, 1'b0, 4'b0000, 2'b11, 1'b1, 13);
+
     $display("So test: %0d; So loi: %0d", tests, errors);
     if (errors == 0) $display("KET QUA: PASSED");
     else             $display("KET QUA: FAILED");
