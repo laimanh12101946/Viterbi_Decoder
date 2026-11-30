@@ -98,6 +98,11 @@ module tb_extractor_unit;
     @(posedge clk); #1; check_out(2'b00, 1'b0, 1'b0, 62);
     @(negedge clk); rstn = 1'b1;
 
+    // 10. Chu ky ranh sau khi nha reset: rstn = 1, enable = 0, busy = 0, count = 0.
+    // Bao phu nhanh roi (fall-through) cua khoi dieu khien va dieu kien busy = 0
+    // trong (busy && count < 12) - 2 cho thieu cuoi cung cua coverage EU.
+    @(posedge clk); #1; check_out(2'b00, 1'b0, 1'b0, 63);
+
     $display("So test: %0d; So loi: %0d", tests, errors);
     if (errors == 0) $display("KET QUA: PASSED");
     else             $display("KET QUA: FAILED");
