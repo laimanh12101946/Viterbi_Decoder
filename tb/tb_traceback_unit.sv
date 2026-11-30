@@ -1,29 +1,5 @@
 `timescale 1ns/1ps
-// Testbench rieng cho traceback_unit.
-// Test truc tiep, kiem tra tu dong, khong dung SVA.
-// Chi dung tin hieu co trong spec va RTL:
-// clk, rstn, i_memory_done, i_slt_node,
-// i_bck_dec_00, i_bck_dec_01, i_bck_dec_10, i_bck_dec_11,
-// output_data, output_done
-// (noi bo: sh, cur, run, target, d, bit_in, next_node).
-// Vi du F3E2 trong spec chuong 6: i_slt_node = 01, output_data = 8'hCA.
-// LUU Y: danh sach mem[0..5] trong spec chuong 6 (1111, 0001, 1101, 1000,
-// 0100, 0000) khong khop voi quyet dinh cua ACSU; gia tri dung, tinh tu
-// cong thuc CSA (chuong 4) va khop voi mo hinh ref_decode cua testbench top,
-// la mem[0..5] = 1111, 1000, 1101, 0001, 0010, 0000
-// (buoc 3-8: D = 1111, 1000, 1101, 0001, 0010, 0000).
-// Testbench nay dung gia tri dung do; dung danh sach cua spec thi
-// output_data ra 8'hF2, khong phai 8'hCA.
-// Qua trinh truy vet (output_data sau moi canh len):
-//   T9  mem[5]=0000: out = 40, done = 0
-//   T10 mem[4]=0010: out = A0, done = 0
-//   T11 mem[3]=0001: out = 50, done = 0
-//   T12 mem[2]=1101: out = A8, done = 0
-//   T13 mem[1]=1000: out = 54, done = 0
-//   T14 mem[0]=1111: out = 2A, done = 0
-//   T15 buoc 2, bck=0000: out = 95, done = 0
-//   T16 buoc 1, bck=0000: out = CA, done = 1
-// Chu ky: 10 ns. Dau vao doi o canh xuong, kiem tra sau canh len 1 ns.
+
 module tb_traceback_unit;
 
   reg clk = 1'b0;
